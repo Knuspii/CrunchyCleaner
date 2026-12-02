@@ -110,6 +110,7 @@ CrunchyCleaner is also available on SourceForge \
 ### 🎖️ Featured on
  - [DigitalEscapeTools](https://digitalescapetools.com/tools/crunchycleaner.html)
  - [Linux Links](https://www.linuxlinks.com/crunchycleaner-lightweight-cache-cleanup-tool)
+ - [Codestuff](https://codestuff.io/repo-of-the-day/1156)
  - [Awesome TUIs](https://github.com/rothgar/awesome-tuis)
  - [Awesome Go](https://github.com/avelino/awesome-go)
  - [Awesome Windows](https://github.com/0PandaDEV/awesome-windows)
