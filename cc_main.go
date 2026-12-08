@@ -166,7 +166,7 @@ func showBanner() { // AntrFont
 	fmt.Printf(`%s
 ▀▀▀▀ ▓▀▀▄ █  █ ▀▀▀▄ ▀▀▀▀ ▓  ▓ ▓  ▓
 ▒    ▒ ▀▄ ▒  ▒ ▒  ▒ ▒    ▒▀▀▒  ▀▀▒
- ▀▀▀ ▀  ▀  ▀▀  ▀  ▀  ▀▀▀ ▀  ▀ ▀▀▀ 
+ ▀▀▀ ▀  ▀  ▀▀  ▀  ▀  ▀▀▀ ▀  ▀ ▀▀▀
 ▀▀▀▀ ▓    ▓▀▀ ▓▀▀▓ ▀▀▀▄ ▓▀▀ ▓▀▀▄
 ▒    ▒    ▒▀  ▒▀▀▒ ▒  ▒ ▒▀  ▒ ▀▄ Version: %s
  ▀▀▀  ▀▀▀ ▀▀▀ ▀  ▀ ▀  ▀ ▀▀▀ ▀  ▀ %s / %s%s
@@ -437,6 +437,7 @@ func main() {
 		fmt.Printf("  [SPACE/ENTER]   Select or unselect\n")
 		fmt.Printf("  [A]             Select or unselect all\n")
 		fmt.Printf("  [C]             Start cleanup\n")
+		fmt.Printf("  [Q]             Exit or cancel\n")
 		return
 	}
 
