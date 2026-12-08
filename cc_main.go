@@ -34,7 +34,7 @@ import (
 
 // Global constants for UI and Versioning
 const (
-	CC_VERSION = "2.9"
+	CC_VERSION = "2.10"
 	COLS       = 57
 	GOOS       = runtime.GOOS
 	CLEARLINE  = "\r\033[K"
@@ -166,7 +166,7 @@ func showBanner() { // AntrFont
 	fmt.Printf(`%s
 ▀▀▀▀ ▓▀▀▄ █  █ ▀▀▀▄ ▀▀▀▀ ▓  ▓ ▓  ▓
 ▒    ▒ ▀▄ ▒  ▒ ▒  ▒ ▒    ▒▀▀▒  ▀▀▒
- ▀▀▀ ▀  ▀  ▀▀  ▀  ▀  ▀▀▀ ▀  ▀ ▀▀▀ 
+ ▀▀▀ ▀  ▀  ▀▀  ▀  ▀  ▀▀▀ ▀  ▀ ▀▀▀
 ▀▀▀▀ ▓    ▓▀▀ ▓▀▀▓ ▀▀▀▄ ▓▀▀ ▓▀▀▄
 ▒    ▒    ▒▀  ▒▀▀▒ ▒  ▒ ▒▀  ▒ ▀▄ Version: %s
  ▀▀▀  ▀▀▀ ▀▀▀ ▀  ▀ ▀  ▀ ▀▀▀ ▀  ▀ %s / %s%s
@@ -437,6 +437,7 @@ func main() {
 		fmt.Printf("  [SPACE/ENTER]   Select or unselect\n")
 		fmt.Printf("  [A]             Select or unselect all\n")
 		fmt.Printf("  [C]             Start cleanup\n")
+		fmt.Printf("  [Q]             Exit or cancel\n")
 		return
 	}
 

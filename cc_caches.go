@@ -28,52 +28,57 @@ func getPrograms() []Program {
 			}, false},
 			{"Font Cache (Admin)", []string{filepath.Join(winDir, "ServiceProfiles/LocalService/AppData/Local/FontCache")}, false},
 			{"System Temp Folders (Admin)", []string{filepath.Join(winDir, "Temp")}, false},
-			{"Update Logs (Admin)", []string{filepath.Join(winDir, "SoftwareDistribution/Download")}, false},
+			{"Windows Update Downloads (Admin)", []string{filepath.Join(winDir, "SoftwareDistribution/Download")}, false},
+			{"Windows Error Reports (Admin)", []string{filepath.Join(programData, "Microsoft/Windows/WER")}, false},
 			{"User Temp Folder", []string{filepath.Join(localAppData, "Temp")}, false},
 			{"Thumbnail Cache", []string{filepath.Join(localAppData, "Microsoft/Windows/Explorer")}, false},
 			{"Powershell History", []string{filepath.Join(appData, "Microsoft/Windows/PowerShell/PSReadLine")}, false},
 			{"Package Manager Caches", []string{
-				filepath.Join(home, "scoop/apps/scoop/current/cache"),
+				filepath.Join(home, "scoop/cache"),
 				filepath.Join(programData, "chocolatey/cache"),
 			}, false},
 			{"Firefox Cache", []string{
 				filepath.Join(localAppData, "Mozilla/Firefox/Profiles/*/cache2"),
 				filepath.Join(localAppData, "Mozilla/Firefox/Profiles/*/jumpListCache"),
-				filepath.Join(appData, "Mozilla/Firefox/Profiles/*/shader-cache"),
+				filepath.Join(localAppData, "Mozilla/Firefox/Profiles/*/shader-cache"),
 			}, false},
 			{"Chrome Cache", []string{
-				filepath.Join(localAppData, "Google/Chrome/User Data/Default/Cache"),
-				filepath.Join(localAppData, "Google/Chrome/User Data/Default/Code Cache"),
 				filepath.Join(localAppData, "Google/Chrome/User Data/*/Cache"),
-				filepath.Join(localAppData, "Google/Chrome/User Data/Default/Media Cache"),
+				filepath.Join(localAppData, "Google/Chrome/User Data/*/Code Cache"),
+				filepath.Join(localAppData, "Google/Chrome/User Data/*/Media Cache"),
 			}, false},
 			{"Edge Cache", []string{
-				filepath.Join(localAppData, "Microsoft/Edge/User Data/Default/Cache"),
 				filepath.Join(localAppData, "Microsoft/Edge/User Data/*/Cache"),
-				filepath.Join(localAppData, "Microsoft/Edge/User Data/Default/Media Cache"),
+				filepath.Join(localAppData, "Microsoft/Edge/User Data/*/Code Cache"),
+				filepath.Join(localAppData, "Microsoft/Edge/User Data/*/Media Cache"),
 			}, false},
 			{"Brave Cache", []string{
-				filepath.Join(localAppData, "BraveSoftware/Brave-Browser/User Data/Default/Cache"),
 				filepath.Join(localAppData, "BraveSoftware/Brave-Browser/User Data/*/Cache"),
-				filepath.Join(localAppData, "BraveSoftware/Brave-Browser/User Data/Default/Media Cache"),
+				filepath.Join(localAppData, "BraveSoftware/Brave-Browser/User Data/*/Code Cache"),
+				filepath.Join(localAppData, "BraveSoftware/Brave-Browser/User Data/*/Media Cache"),
 			}, false},
 			{"Opera Cache", []string{
 				filepath.Join(localAppData, "Opera Software/Opera Stable/Cache"),
 				filepath.Join(localAppData, "Opera Software/Opera Stable/Code Cache"),
+				filepath.Join(localAppData, "Opera Software/Opera Stable/Default/Cache"),
+				filepath.Join(localAppData, "Opera Software/Opera Stable/Default/Code Cache"),
 			}, false},
 			{"Zen Browser Cache", []string{
 				filepath.Join(localAppData, "zen/Profiles/*/cache2"),
 				filepath.Join(localAppData, "zen/Profiles/*/jumpListCache"),
-				filepath.Join(appData, "zen/Profiles/*/shader-cache"),
+				filepath.Join(localAppData, "zen/Profiles/*/shader-cache"),
 			}, false},
 			{"Vivaldi Cache", []string{
-				filepath.Join(localAppData, "Vivaldi/User Data/Default/Cache"),
 				filepath.Join(localAppData, "Vivaldi/User Data/*/Cache"),
-				filepath.Join(localAppData, "Vivaldi/User Data/Default/Media Cache"),
+				filepath.Join(localAppData, "Vivaldi/User Data/*/Code Cache"),
+				filepath.Join(localAppData, "Vivaldi/User Data/*/Media Cache"),
 			}, false},
-			{"Thunderbird Cache", []string{
-				filepath.Join(localAppData, "Thunderbird/Profiles/*/cache2"),
+			{"GIMP Cache", []string{filepath.Join(localAppData, "Microsoft/Windows/INetCache/Gimp/3.0")}, false},
+			{"Unity Cache", []string{
+				filepath.Join(localAppData, "Unity/cache/upm"),
+				filepath.Join(localAppData, "Unity/Caches/bee"),
 			}, false},
+			{"Thunderbird Cache", []string{filepath.Join(localAppData, "Thunderbird/Profiles/*/cache2")}, false},
 			{"Steam Cache", []string{
 				filepath.Join(programFilesX86, "Steam/appcache"),
 				filepath.Join(programFiles, "Steam/appcache"),
@@ -86,15 +91,22 @@ func getPrograms() []Program {
 				filepath.Join(appData, "discord/GPUCache"),
 			}, false},
 			{"Telegram Cache", []string{filepath.Join(appData, "Telegram Desktop/tdata/user_data/cache")}, false},
+			{"Signal Cache", []string{
+				filepath.Join(appData, "Signal/Cache"),
+				filepath.Join(appData, "Signal/Code Cache"),
+				filepath.Join(appData, "Signal/GPUCache"),
+			}, false},
 			{"Spotify Cache", []string{filepath.Join(localAppData, "Spotify/Storage")}, false},
+			{"VLC Cache", []string{filepath.Join(appData, "vlc/art")}, false},
 			{"VS Code Cache", []string{
 				filepath.Join(appData, "Code/Cache"),
+				filepath.Join(appData, "Code/Code Cache"),
 				filepath.Join(appData, "Code/CachedData"),
 				filepath.Join(appData, "Code/CachedExtensionVSIXs"),
 				filepath.Join(appData, "Code/User/workspaceStorage"),
 				filepath.Join(appData, "Code/GPUCache"),
 			}, false},
-			{"JetBrains IDE Cache", []string{filepath.Join(localAppData, "JetBrains/*/system/caches")}, false},
+			{"JetBrains IDE Cache", []string{filepath.Join(localAppData, "JetBrains/*/caches")}, false},
 			{"Slack Cache", []string{
 				filepath.Join(appData, "Slack/Cache"),
 				filepath.Join(appData, "Slack/Code Cache"),
@@ -107,7 +119,8 @@ func getPrograms() []Program {
 			}, false},
 			{"Golang Cache", []string{filepath.Join(localAppData, "go-build")}, false},
 			{"Pip Cache", []string{filepath.Join(localAppData, "pip/cache")}, false},
-			{"NPM Cache", []string{filepath.Join(appData, "npm-cache/_cacache")}, false},
+			{"NPM Cache", []string{filepath.Join(localAppData, "npm-cache/_cacache")}, false},
+			{"pnpm Cache", []string{filepath.Join(localAppData, "pnpm-cache")}, false},
 			{"Yarn Cache", []string{
 				filepath.Join(localAppData, "Yarn/Cache"),
 				filepath.Join(appData, "Yarn/Cache"),
@@ -121,7 +134,6 @@ func getPrograms() []Program {
 				filepath.Join(localAppData, "electron/Code Cache"),
 				filepath.Join(localAppData, "electron/GPUCache"),
 			}, false},
-			{"NuGet Cache", []string{filepath.Join(home, ".nuget/packages")}, false},
 			{"Gradle Cache", []string{filepath.Join(home, ".gradle/caches")}, false},
 			{"Playwright Cache", []string{filepath.Join(localAppData, "ms-playwright")}, false},
 			{"Python uv Cache", []string{filepath.Join(localAppData, "uv/cache")}, false},
@@ -136,6 +148,11 @@ func getPrograms() []Program {
 				filepath.Join(appData, "Claude/Code Cache"),
 				filepath.Join(appData, "Claude/GPUCache"),
 			}, false},
+			{"Composer Cache", []string{
+				filepath.Join(localAppData, "Composer/files"),
+				filepath.Join(localAppData, "Composer/repo"),
+				filepath.Join(localAppData, "Composer/vcs"),
+			}, false},
 			{"User Cache", []string{filepath.Join(home, ".cache")}, false},
 		}
 	} else {
@@ -147,7 +164,8 @@ func getPrograms() []Program {
 			{"System Logs (Root)", []string{"/var/log/"}, false},
 			{"System Temp Folders (Root)", []string{"/tmp"}, false},
 			{"Package Manager Caches (Root)", []string{
-				"/var/cache/apt/archives/*",
+				"/var/cache/apt/archives/*.deb",
+				"/var/cache/apt/archives/partial/*",
 				"/var/cache/apt/pkgcache.bin",
 				"/var/cache/apt/srcpkgcache.bin",
 				"/var/cache/pacman/pkg/*",
@@ -155,8 +173,14 @@ func getPrograms() []Program {
 				"/var/cache/snapd/*",
 				"/var/cache/apk/*",
 			}, false},
+			{"Coredumps (Root)", []string{"/var/lib/systemd/coredump/*"}, false},
 			{"Thumbnail Cache", []string{filepath.Join(home, cache, "thumbnails")}, false},
-			{"Shell History", []string{filepath.Join(home, "*_history")}, false},
+			{"Shell History", []string{
+				filepath.Join(home, "*_history"),
+				filepath.Join(home, ".zhistory"),
+				filepath.Join(home, ".local/share/fish/fish_history"),
+				filepath.Join(home, ".local/state/zsh/history"),
+			}, false},
 			{"Firefox Cache", []string{
 				filepath.Join(home, cache, "mozilla/firefox/*/cache2"),
 				filepath.Join(home, flatpak, "org.mozilla.firefox/cache/mozilla/firefox/*/cache2"),
@@ -164,8 +188,14 @@ func getPrograms() []Program {
 			{"Chromium Cache", []string{
 				filepath.Join(home, cache, "chromium/*/Cache"),
 				filepath.Join(home, cache, "chromium/*/Code Cache"),
-				filepath.Join(home, flatpak, "com.google.Chrome/cache/chromium/*/Cache"),
-				filepath.Join(home, flatpak, "com.google.Chrome/cache/chromium/*/Code Cache"),
+				filepath.Join(home, flatpak, "org.chromium.Chromium/cache/chromium/*/Cache"),
+				filepath.Join(home, flatpak, "org.chromium.Chromium/cache/chromium/*/Code Cache"),
+			}, false},
+			{"Chrome Cache", []string{
+				filepath.Join(home, cache, "google-chrome/*/Cache"),
+				filepath.Join(home, cache, "google-chrome/*/Code Cache"),
+				filepath.Join(home, flatpak, "com.google.Chrome/cache/google-chrome/*/Cache"),
+				filepath.Join(home, flatpak, "com.google.Chrome/cache/google-chrome/*/Code Cache"),
 			}, false},
 			{"Edge Cache", []string{
 				filepath.Join(home, cache, "microsoft-edge/*/Cache"),
@@ -179,6 +209,10 @@ func getPrograms() []Program {
 				filepath.Join(home, flatpak, "com.brave.Browser/cache/Brave-Browser/*/Cache"),
 				filepath.Join(home, flatpak, "com.brave.Browser/cache/Brave-Browser/*/Code Cache"),
 			}, false},
+			{"Vivaldi Cache", []string{
+				filepath.Join(home, cache, "vivaldi/*/Cache"),
+				filepath.Join(home, cache, "vivaldi/*/Code Cache"),
+			}, false},
 			{"Opera Cache", []string{
 				filepath.Join(home, cache, "opera/Cache"),
 				filepath.Join(home, ".config/opera/Cache"),
@@ -189,9 +223,14 @@ func getPrograms() []Program {
 				filepath.Join(home, cache, "zen/*/cache2"),
 				filepath.Join(home, flatpak, "app.zen_browser.zen/cache/zen/*/cache2"),
 			}, false},
+			{"GIMP Cache", []string{filepath.Join(home, cache, "gimp")}, false},
+			{"Unity Cache", []string{
+				filepath.Join(home, cache, "Unity/upm"),
+				filepath.Join(home, cache, "unity3d/bee"),
+			}, false},
 			{"Thunderbird Cache", []string{
 				filepath.Join(home, cache, "thunderbird/*/cache2"),
-				filepath.Join(home, flatpak, "org.mozilla.Thunderbird/cache/mozilla/Thunderbird/*/cache2"),
+				filepath.Join(home, flatpak, "org.mozilla.Thunderbird/cache/thunderbird/*/cache2"),
 			}, false},
 			{"Steam Cache", []string{
 				filepath.Join(home, ".steam/steam/appcache"),
@@ -201,11 +240,9 @@ func getPrograms() []Program {
 				filepath.Join(home, flatpak, "com.valvesoftware.Steam/.local/share/Steam/appcache"),
 				filepath.Join(home, flatpak, "com.valvesoftware.Steam/.local/share/Steam/config/htmlcache"),
 			}, false},
-			{"Epic Games (Heroic/Lutris) Cache", []string{
+			{"Epic Games (Heroic) Cache", []string{
 				filepath.Join(home, ".config/heroic/WebCache"),
-				filepath.Join(home, ".local/share/lutris/runtime"),
 				filepath.Join(home, flatpak, "com.heroicgameslauncher.hgl/config/heroic/WebCache"),
-				filepath.Join(home, flatpak, "com.heroicgameslauncher.hgl/.local/share/lutris/runtime"),
 			}, false},
 			{"Discord Cache", []string{
 				filepath.Join(home, ".config/discord/Cache"),
@@ -215,27 +252,42 @@ func getPrograms() []Program {
 				filepath.Join(home, flatpak, "com.discordapp.Discord/config/discord/Code Cache"),
 				filepath.Join(home, flatpak, "com.discordapp.Discord/config/discord/GPUCache"),
 			}, false},
-			{"Telegram Cache", []string{filepath.Join(
-				home, ".local/share/TelegramDesktop/tdata/user_data/cache"),
+			{"Telegram Cache", []string{
+				filepath.Join(home, ".local/share/TelegramDesktop/tdata/user_data/cache"),
 				filepath.Join(home, flatpak, "org.telegram.desktop/data/TelegramDesktop/tdata/user_data/cache"),
+			}, false},
+			{"Signal Cache", []string{
+				filepath.Join(home, ".config/Signal/Cache"),
+				filepath.Join(home, ".config/Signal/Code Cache"),
+				filepath.Join(home, ".config/Signal/GPUCache"),
+				filepath.Join(home, flatpak, "org.signal.Signal/config/Signal/Cache"),
+				filepath.Join(home, flatpak, "org.signal.Signal/config/Signal/Code Cache"),
+				filepath.Join(home, flatpak, "org.signal.Signal/config/Signal/GPUCache"),
 			}, false},
 			{"Spotify Cache", []string{
 				filepath.Join(home, cache, "spotify"),
 				filepath.Join(home, flatpak, "com.spotify.Client/cache/spotify"),
 			}, false},
+			{"VLC Cache", []string{
+				filepath.Join(home, ".local/share/vlc/art"),
+				filepath.Join(home, cache, "vlc"),
+			}, false},
 			{"VS Code Cache", []string{
 				filepath.Join(home, ".config/Code/Cache"),
 				filepath.Join(home, ".config/Code/Code Cache"),
 				filepath.Join(home, ".config/Code/CachedData"),
+				filepath.Join(home, ".config/Code/CachedExtensionVSIXs"),
 				filepath.Join(home, ".config/Code/GPUCache"),
 				filepath.Join(home, ".config/Code/User/workspaceStorage"),
 				filepath.Join(home, flatpak, "com.visualstudio.code/config/Code/Cache"),
 				filepath.Join(home, flatpak, "com.visualstudio.code/config/Code/Code Cache"),
 				filepath.Join(home, flatpak, "com.visualstudio.code/config/Code/CachedData"),
+				filepath.Join(home, flatpak, "com.visualstudio.code/config/Code/CachedExtensionVSIXs"),
 				filepath.Join(home, flatpak, "com.visualstudio.code/config/Code/GPUCache"),
 				filepath.Join(home, flatpak, "com.visualstudio.code/config/Code/User/workspaceStorage"),
 			}, false},
 			{"JetBrains IDE Cache", []string{filepath.Join(home, cache, "JetBrains/*/caches")}, false},
+			{"Android Studio Cache", []string{filepath.Join(home, cache, "Google/AndroidStudio*/caches")}, false},
 			{"Slack Cache", []string{
 				filepath.Join(home, ".config/Slack/Cache"),
 				filepath.Join(home, ".config/Slack/Code Cache"),
@@ -244,23 +296,25 @@ func getPrograms() []Program {
 				filepath.Join(home, flatpak, "com.slack.Slack/config/Slack/Code Cache"),
 				filepath.Join(home, flatpak, "com.slack.Slack/config/Slack/GPUCache"),
 			}, false},
-			{"Nix Cache", []string{
-				filepath.Join(home, ".cache/nix")}, false},
+			{"Nix Cache", []string{filepath.Join(home, cache, "nix")}, false},
 			{"Shader Cache", []string{
 				filepath.Join(home, cache, "mesa_shader_cache"),
 				filepath.Join(home, cache, "nvidia/GLCache"),
+				filepath.Join(home, ".nv/GLCache"),
 			}, false},
 			{"Golang Cache", []string{filepath.Join(home, cache, "go-build")}, false},
 			{"Pip Cache", []string{filepath.Join(home, cache, "pip")}, false},
 			{"NPM Cache", []string{filepath.Join(home, ".npm/_cacache")}, false},
+			{"pnpm Cache", []string{filepath.Join(home, cache, "pnpm")}, false},
 			{"Yarn Cache", []string{filepath.Join(home, cache, "yarn")}, false},
 			{"Cargo Cache", []string{filepath.Join(home, ".cargo/registry/cache")}, false},
 			{"Electron Cache", []string{filepath.Join(home, cache, "electron")}, false},
-			{"NuGet Cache", []string{filepath.Join(home, ".nuget/packages")}, false},
 			{"Gradle Cache", []string{filepath.Join(home, ".gradle/caches")}, false},
 			{"Playwright Cache", []string{filepath.Join(home, cache, "ms-playwright")}, false},
 			{"Python uv Cache", []string{filepath.Join(home, cache, "uv")}, false},
 			{"Node.js Cache", []string{filepath.Join(home, cache, "node-gyp")}, false},
+			{"Bun Cache", []string{filepath.Join(home, ".bun/install/cache")}, false},
+			{"Composer Cache", []string{filepath.Join(home, cache, "composer")}, false},
 		}
 	}
 }
